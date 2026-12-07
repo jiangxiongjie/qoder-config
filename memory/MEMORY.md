@@ -1,0 +1,64 @@
+- [涉及前端的spec/PRD必须附ASCII UI原型,原型在前文字在后;系统级覆盖菜单到每步](ascii-ui-prototype-in-specs.md) — 撰写含前端界面的spec/PRD/方案文档前
+- [不要主动 git commit;用户授权"开始执行"不等于授权 commit](git-commit-commit.md) — 生成任何代码改动前
+- [Excel图片处理偏好:插入所有图片到相邻列并使用原始像素尺寸](excel-image-handling-preference.md) — 处理含图片URL的Excel时
+- [框架依赖问题优先模仿同类项目架构而非加配置](feedback-i18n-npe-approach.md) — 遇到ofa-common等共享库NPE时
+- [先评估/先讨论只分析不改代码(性能、需求、架构均适用)](feedback-solution-first-approach.md) — 用户说“先评估/先讨论”时
+- [方案设计先给最小闭环,避免一上来做全套架构](feedback-minimal-incremental-design.md) — 用户追问"需要这么复杂么"时
+- [运维部署交付偏好:极简、jar带lib、前端预构建、目录不写死](feedback-ops-deploy-simple.md) — 给运维写部署文档/准备交付包时
+- [需求/PRD评审先核对原始需求,砍无依据或过细功能](feedback-requirement-scope-validation.md) — 评审需求范围/字段权限/历史功能时
+- [前端改造优先复用旧版组件与交互,不先重做旧页面](feedback-reuse-existing-ui.md) — 规划gt迁移/旧版改造时
+- [前端缺选项/字段时优先后端默认与以数据源为准兜底,不轻易改前端](feedback-backend-default-over-frontend.md) — 前端下拉缺失、用户不想动前端时
+- [配置/表结构变更优先UI+程序自愈,不建议手动改库或手工补列](feedback-prefer-ui-over-manual-db.md) — 排查配置不生效或被要求给手工ALTER清单时
+- [前端交付须说明使用路径与业务完整性](feedback-ui-workflow-completeness.md) — 区分页面可打开、后端接入和端到端可用，不能仅凭测试通过验收
+- [设计生命周期自动推进并留存;版本化PRD确认后出契约](feedback-design-lifecycle-tracking.md) — 获授权后不逐阶段询问，阶段文档落盘并可追踪
+- [小红书API有额度限制,不要每次调用搜索插件](feedback-xhs-api-limits.md) — 按需调用,优先用排期表+去重索引
+- [睡前故事主题必须浪漫有心动感](feedback-romantic-couple-stories.md) — 不要只写日常琐碎,要有冒险感/仪式感/浪漫场景
+- [用户做AI辅助网文,也请写短篇情感故事](user-novel-interests.md) — AiNovel求生升级;短篇创作带严格约束:完整情节/朗读友好/无回忆科幻/结尾点题
+- [用户身份:TCC开发者蒋雄杰(DFP填报/PRD/P0契约,tcc-analytics生产,analytics与behav中台COLA迁移)](user-role.md) — 前后端+发布+生产排障;结论在前分步命令;本地命令用PowerShell语法
+- [DFP填报系统源码/前端/BFF对应关系](dfp-core-source-location.md) — 查DFP接口/表结构/旧版前端与gt迁移时
+- [行为采集behav各工程对应+SDK/旧nginx/五渠道链路细节(core/旧源/代理/旧前端/BFF/新前端)](behav-collect-source-location.md) — 查behav旧源/旧前端/SDK上报链路时
+- [用户本地Maven仓库在D:\idea\maven-repository](maven-local-repo-location.md) — 查找本地依赖jar时用此路径
+- [本地调试优先用本地配置/本地服务，不动共享服务器Nacos](feedback-local-over-shared-config.md) — 排查环境/路由配置问题时
+- [本机 Node/Maven/JDK 工具链路径](local-node-toolchain.md) — 构建前确认 Node/JDK；中台/BFF 用 JDK17，全量编译失败时单类 javac 验证
+- [Java 服务本地重启优先让用户在 IDEA 操作;CLI 能否启动取决于配置中心](feedback-idea-java-services.md) — 需重启时核对PID;启动时间不符即交接停止,勿反复请求重启
+- [旧系统改造以旧版为基线,未列整改项保持旧版不简化不漏](feedback-old-version-baseline.md) — DFP等旧版迁移/改造时,先盘点旧版完整功能
+- [按优先级持续开发不反复请示;发现的不合理点滚动写入文档](feedback-record-issues-proceed.md) — 长任务开发/验收时;验收要含用户视角交互审查
+- [UI控件要有按钮样式;新增能力先说明预留位置,不放永久禁用占位](feedback-ui-affordance.md) — 前端交互/按钮设计时
+- [菜单/权限交付必须带名称+说明;以用户平台实际菜单结构为准](feedback-menu-permission-deliverables.md) — 交付菜单权限清单/SQL时
+- [工具URL须与任务目标一致,禁临时代理替换,每次核对来源](feedback-tool-url-target-match.md) — curl/WebFetch等外发调用前
+- [分组图表标签须含全部分组维度;指标默认多选对比](feedback-chart-clarity-multiselect.md) — 设计/审查统计图表时
+- [方案讨论:批次+影响范围/为什么/模块,小项打包;交互从简;配置给真实例子](feedback-design-discussion-style.md) — 分批方案讨论/管理端交互/配置设计时
+- [中台上线配置交付:从已适配项目挖实样做案例模板,用户自填正式环境](feedback-sample-from-adapted-projects.md) — 给网关/Nacos/菜单权限配置时
+- [智慧大脑中台化各工程对应(brain-core-service/BFF/gt-dev/端口/菜单权限案例)](brain-migration-project-mapping.md) — 查武汉datav迁移工程接线/配置案例时
+- [用不到的遗留配置整块剔除,不留"无需配置"说明行(说明本身误导)](feedback-remove-dead-config.md) — 迁移清理无代码消费的配置key时
+- [定义契约/格式交付文档不写代码;后端代码由同事按文档开发](feedback-contract-docs-not-code.md) — 写接口契约/规范/派工时;用户只定格式
+- [用户常以"我理解…是不是"确认认知;先判定对/不对/对一半再展开](feedback-confirm-understanding.md) — 用户问"我理解…""是不是"类确认问题时
+- [TCC Nacos 拓扑:lsp-* 在 lsp-nacos:80 与 NodePort 10.10.6.220:30848(gRPC 31848);biz 侧 tc-public-nacos;v1 API 无鉴权可读配置;新 tsg 环境 10.10.6.221:30850](tcc-nacos-instances.md) — 本地 core 服务连 Nacos/读共享配置/查 tsg 环境服务与配置时
+- [浙图中台新环境 tsg-uti-app 调用拓扑:tsg-core/tsg-bff 命名空间隔离、feign.instances 网关桥接、biz-gateway 路由与 503 判因](tsg-uti-app-env.md) — 排查 BFF 调 core 503/网关路由/跨命名空间问题时
+- [决策分析系统(tcc-analytics)部署事实:交付包/镜像tag/端口/Nacos data-id/挂载/旧包核对](tcc-analytics-k8s-deploy.md) — 部署升级或排查线上跑旧jar时
+- [tc-1.0.1→tc-1.0.2 连带变化:bootstrap-starter/import校验/Boot2.7禁循环引用/openGauss驱动/springfox用公共包SpringfoxCompatibility配置(@Import,ant_path_matcher置bootstrap无效)/druid需1.2.23](biz-center-bom-gotchas.md) — core 服务迁 BOM/启动失败排查时
+- [旧错误复现先核对当前文件/git diff;用户会边试边改并回退修复](feedback-recheck-current-state.md) — 用户说"我刚可能改到了"或已修问题复现时
+- [环境主机/IP/端口/连接关系结论必须实测取证(ifconfig/ss),不从readme或日志客户端IP推断;docker inspect分清镜像与容器;同库不同来源账号口令可不同](feedback-verify-env-facts.md) — 给环境拓扑结论或改线上地址前
+- [中间件超时三层证伪;抓栈须在请求进行中;同秒对照;缓存接口不能当探针;容器内loopback为基准,大包慢小包快=宿主↔容器网络问题;测速忌docker run --rm](feedback-timeout-diagnosis.md) — 排查Redis/MySQL命令超时时
+- [curl先带token;毫秒级返回是拦截;000且0.000s=连接都没建立(应用没起/URL含零宽字符)](feedback-curl-test-auth.md) — 线上接口复现/耗时测量时
+- [时间/范围筛选用单控件+presets,选预设必须回填可见起止日期;antdv4 presets 只收静态数组](feedback-filter-preset-autofill.md) — 做时间筛选控件时
+- [浙图中台迁移/JDK17升级 skill 文档位置与关键结论](biz-migration-skills-docs.md) — 查迁移规范/升级清单时
+- [TCC Nexus 仓库布局+Jenkins nexus-public 镜像行为(代理502/补包/mirrorOf);Docker私库docker-hub.tcsoft.info:58083需全名,docker.io不可达](tcc-nexus-jenkins-repo.md) — 依赖解析失败、补包、mirror、拉镜像排查时
+- [CI 依赖解析先核对实际构建 commit 与 settings mirror](feedback-ci-dependency-diagnosis.md) — Jenkins 报 Could not find artifact 时
+- [TC禅道 Qoder插件:原生表单写端点task-{start|finish}-<id>.json与字段规范/自定义AI字段/执行记录存储](tc-zentao-plugin.md) — 查禅道插件机制/补录时间时
+- [禅道任务结果反推补录:git/会话反推内容与时间,插件包内zentao_backfill.py补时间并生成执行记录](feedback-reverse-backfill-tasks.md) — 补录已完成禅道任务时
+- [日报/周报已由cron自动化:周一~周四17:40日报,周五17:40周报(周五不出日报)](report-cron-automations.md) — 用户问"今天日报呢/没生成"或要改报表时间格式时
+- [新建Upgrade*升级类前先查已占用版本号,防Write覆盖未提交同名类](feedback-check-upgrade-version-before-create.md) — 新建DFP升级类前;覆盖untracked类git无法恢复
+- [用户说"所有/都会/不只这里"=系统性缺陷要全量批量修](feedback-systemic-bulk-fix.md) — 收到此类表述先grep全量再批量改,勿只修单点
+- [用户说"没明白/很混乱"时给单一可执行路径+逐项对照表,不并列方案](feedback-single-actionable-path.md) — 排障/平台配置类回答时
+- [迁移收尾倾向单套统一:旧码/旧配置直接删,前后端一致,不自动保留OR兼容](feedback-unify-over-compat.md) — 新旧两套权限码/配置并存时
+- [日报/周报要偏总结性:一行一结论,不写类名字段路径commit号](feedback-report-brevity.md) — 生成或改写工作日报/周报时
+- [列表进度/流程详情用操作列弹窗承载,不在状态列塞内联小字](feedback-progress-popup-over-inline.md) — 设计列表进度/流程展示时
+- [管理端弹窗表单字段统一纵向排列,不用a-space横排多字段导致左右滑动](feedback-form-vertical-layout.md) — 做/改gt前端管理端弹窗表单时
+- [武汉图书馆中台版(TCC)数据链路:DTCS-Client/Server/loadInterlib(datax-web+Vertica)工程对应与适配坑;执行器无vsql/无驱动→Python任务+内置PG协议直连,Vertica用public schema](wuhan-dtcs-zhongtai-chain.md) — 查中台版采集/ETL链路或client/loadInterlib适配时
+- [中台版ods_*→GLC转换口径(append版):馆代码存字符串+org_id追加/bookrecno=书目记录号/id↔biblios_id/连表用org_id](zhongtai-glc-transform-design.md) — 写中台版GLC转换SQL/对齐std表时
+- [调度平台Shell任务脚本交付:可直接粘贴执行版(sh兼容+自检);建表SQL禁同值重复列;缺客户端退Python任务(可内置PG协议免驱动)](feedback-scheduler-shell-script.md) — 出datax-web Shell脚本/建表列清单时
+- [缓存替代实时前先现网证明口径一致并保留回退;年度/低频数据倾向日级缓存;刷新失败或空结果不覆盖旧值](feedback-cache-replace-verify-data.md) — 性能优化换数据来源时
+- [删除既有源文件只删用户明确点名的;未点名的遗留/死代码先列建议清单确认,不擅自删](feedback-delete-only-named-files.md) — 迁移清理旧码/删文件时
+- [展示格式化由SQL控制、前端表格原值直出,不加小数位/单位配置;图表不格式化](feedback-display-format-sql-not-config.md) — 做统计表格/图表格式或度量配置时
+- [禅道任务卡任务时间必须具体到小时且与工时相符(9:00-12:00+13:30-18:00,7.5h/天,午休不计)](feedback-zentao-task-time-hourly.md) — 生成/修订禅道任务卡或补录任务时间时

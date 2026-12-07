@@ -1,0 +1,18 @@
+# 凭据与本机状态，永不入库
+settings.json
+mcp.json
+skill-usage.json
+.auth/
+secrets/
+plugins/
+tc-zentao-desktop/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log
