@@ -1,6 +1,6 @@
 ---
 name: behav-collect-source-location
-description: 行为采集(behav)各工程对应关系+SDK下载/旧nginx location/五渠道信封格式链路细节
+description: 行为采集(behav)各工程对应关系+SDK下载/旧nginx location/五渠道信封格式+当前存储栈(Vertica事件表/RocketMQ,已弃MongoDB)与无数据销毁机制
 metadata:
   type: reference
 ---
@@ -24,5 +24,10 @@ behav 埋点采集系统迁移到浙图中台 COLA 的各工程对应（与 [[df
 **Why:** 旧源有多份同名 collect_server 副本，且旧前端走的是废弃代理前缀 `/tcc-behav-collect`，容易查错地方或误判迁移完成度；SDK/nginx/logstash 链路细节只存在于旧版配置和线上请求，仓库代码看不出来。
 
 **How to apply:** 查 behav 旧接口/表结构去 `behav_collect_new/collect_server`；移植前端以 `StBehaCollection` 为蓝本（遵循 [[feedback-old-version-baseline]]、[[feedback-reuse-existing-ui]]）。core 的 meta/statis Controller 路径与旧前端一致且 `implements XxxServiceI`（入站双契约），BFF 可直接 Feign 调用。截至 2026-11-16：BFF 的 behavcontext-client 依赖与 CollectAppController 均整段注释、gt-dev 无 behav 模块——后端 core 迁完但 BFF + 新前端尚未接通；SDK 下载路径由旧 `/receiveRule/download/js` 变为 core `/sdk/download`，对接需核对。
+
+**存储栈现状（2026-12-07 核正，旧记忆里"MongoDB + Kafka"已过时）：**
+- 海量行为事件全部落 **Vertica** 列存：`evt_pre_pageview` / `evt_pre_web_click` / `evt_pre_mpv_iew_screen` / `evt_dif_opac_search` / `evt_dif_activity_*` / `sso_access_log` / `OPAC_SEARCH_LOG` / `BOOK_DETAIL_CLICK_LOG`；字段含 `login_id`/`rdid`（借阅证号）、`anonymous_id`（设备指纹）、`ip_*` 归属地、`ua_*`、`keyword`、`element_content`。
+- **MongoDB 已废弃**：`LogConsumerServiceImpl` 里 `mongodbService.save` 已注释掉，pom 无 mongo 依赖；旧集合 `track`/`track_<event>` 只存在于老 `log_collect` 库。配置元数据 + `log_user`（账号↔设备指纹映射）+ `ip_info` 落 MySQL/openGauss。通道是 **RocketMQ**（迁移前 Kafka），topic `${app}-${profile}-topic`，tag `log_coll/applet_coll/opac_coll/sso_coll/serverjdk_coll`。
+- **本系统没有任何数据销毁机制**：全仓无 `DELETE FROM`/`TRUNCATE`/`DROP TABLE`/`expireAfterSeconds`/retention/归档任务，只有内存缓存 TTL（`OverviewServiceImpl`、`CacheData`）。海量流水与 `log_user` 永久保留——这是合规缺口，不要误以为有清理。
 
 旧库元数据种子线索（2026-11-19）：`behav_collect_lite/src/main/resources/sql/init.sql` 有 event_info/attr_info/event_attr_relation 的插入范例（仅英文示例行，不是生产数据）；`behav_collect_new/collect_server/src/main/resources/db/config_db.sql` 只有 DDL + receive_* 种子。生产元数据（含中文显示名）必须从老 MySQL `log_collect` 导出，不能靠仓库文件反推。

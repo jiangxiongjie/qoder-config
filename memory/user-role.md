@@ -1,6 +1,6 @@
 ---
 name: user-role
-description: 用户身份：TCC（图创）开发者蒋雄杰，负责 DFP 数据填报（含2026需求收敛/PRD/P0契约）、tcc-analytics 生产排障、analytics-core-service 与 behav 埋点采集的中台 COLA 迁移及 wisdom-admin-web-gt 新架构前端、武汉智慧大脑管理端中台化（brain-core-service）；偏好"结论/步骤在前、原理在后"，本地命令用 Windows PowerShell
+description: 用户身份：TCC（图创）开发者蒋雄杰，5.5年经验，主责 dfp-core-service(新)、决策分析(含AI问数/报告/Agent)、dataz_nexus 数据治理平台、BI报表引擎、爬虫平台、智慧大脑与behav中台化；2026-12起求职全栈/AI Agent/大数据方向；偏好"结论/步骤在前、原理在后"，本地命令用 Windows PowerShell
 metadata:
   type: user
 ---
@@ -24,3 +24,9 @@ metadata:
 - 2026-11 起负责武汉图书馆「中台版(TCC)」数据迁移：把 DTCS-Client/Server + loadInterlib 链路从 interlib 版适配到中台版，并用 shell 脚本做 ods_*→GLC 转换（Doris/Vertica）；中台适配要靠 org_id/主键 id 连表才准，偏好"老列留字符串语义 + 中台 id 字段追加"。工程与口径见 [[wuhan-dtcs-zhongtai-chain]]、[[zhongtai-glc-transform-design]]。
 - 2026-11-18：behav 迁移进入 RocketMQ 联调。用户**对 RocketMQ 完全不熟**（原话"我没使用过mq"），topic/消费组/控制台操作需要一步步界面级指引（控制台点哪里、填什么值）；他会自己在 lsp-mq 控制台手动建资源，并把 IDEA 启动日志/报错原文贴回来排查。会主动提示"我可能改到了什么/分支没切过来"。
 - 2026-12 起也负责武汉理工驾驶舱展示端（data-view-api-wuhan 老服务 datav）的线上排障（Redis 超时、部署环境核对等），生产主机/中间件事实见项目记忆 datav-prod-env；经常需要把技术内容整理成"可直接发给客户"的业务说明（结论先行、口语化、不暴露内部实现）。
+- **归属纠正（2026-12-12 核实，重要）**：旧版 DFP `data-dfp-core`、`ofa-dataz-dfp` 的主要作者是同事（hum、zgyPlus，以及提交名 `jia <jia@huming.cn>`——**不是他**）；他真正主责的是新版 `dfp-core-service`（2026-10-22 起从 0 搭建，提交全部是他）。代码里 `@author jia` 指他本人，但 git 提交名 `jia@huming.cn` 是另一人，别混淆后把别人的工作算到他头上。
+- git 身份：`jiangxiongjie123 <929073290@qq.com>`（全局 git config）；核对参与度用 `git log --author="jiangxiongjie"`。
+- **能力边界**：前端早期只会做少量整改，现在主要靠 AI 编码工具辅助完成管理端页面；对外材料（简历/项目介绍）不要写成"精通前端"或"独立完成前端"。
+- 参与产品原型与交互设计（管理端页面、弹窗、列表操作列等）；某市图书馆数据展示中心项目是协同 **4 名**同事并行开发（不是 2 名）。
+- 累计服务 **36 家图书馆 / 高校（含 4 所高校）**，2026-12-12 由用户确认，可直接用于对外材料。
+- 2026-12 起职业方向偏**大数据**：数据迁移（全量 / 增量）、统计口径与数仓 ETL 是他要突出的重点；求职目标岗位为全栈 / AI Agent 应用 / 大数据应用开发。

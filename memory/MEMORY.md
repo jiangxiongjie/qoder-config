@@ -4,7 +4,7 @@
 - [框架依赖问题优先模仿同类项目架构而非加配置](feedback-i18n-npe-approach.md) — 遇到ofa-common等共享库NPE时
 - [先评估/先讨论只分析不改代码(性能、需求、架构均适用)](feedback-solution-first-approach.md) — 用户说“先评估/先讨论”时
 - [方案设计先给最小闭环,避免一上来做全套架构](feedback-minimal-incremental-design.md) — 用户追问"需要这么复杂么"时
-- [运维部署交付偏好:极简、jar带lib、前端预构建、目录不写死](feedback-ops-deploy-simple.md) — 给运维写部署文档/准备交付包时
+- [运维交付偏好:极简、jar带lib、前端预构建、目录不写死;代改nginx/网关给可直接转发说明](feedback-ops-deploy-simple.md) — 给运维写部署文档或转发的配置修改说明时
 - [需求/PRD评审先核对原始需求,砍无依据或过细功能](feedback-requirement-scope-validation.md) — 评审需求范围/字段权限/历史功能时
 - [前端改造优先复用旧版组件与交互,不先重做旧页面](feedback-reuse-existing-ui.md) — 规划gt迁移/旧版改造时
 - [前端缺选项/字段时优先后端默认与以数据源为准兜底,不轻易改前端](feedback-backend-default-over-frontend.md) — 前端下拉缺失、用户不想动前端时
@@ -14,9 +14,12 @@
 - [小红书API有额度限制,不要每次调用搜索插件](feedback-xhs-api-limits.md) — 按需调用,优先用排期表+去重索引
 - [睡前故事主题必须浪漫有心动感](feedback-romantic-couple-stories.md) — 不要只写日常琐碎,要有冒险感/仪式感/浪漫场景
 - [用户做AI辅助网文,也请写短篇情感故事](user-novel-interests.md) — AiNovel求生升级;短篇创作带严格约束:完整情节/朗读友好/无回忆科幻/结尾点题
-- [用户身份:TCC开发者蒋雄杰(DFP填报/PRD/P0契约,tcc-analytics生产,analytics与behav中台COLA迁移)](user-role.md) — 前后端+发布+生产排障;结论在前分步命令;本地命令用PowerShell语法
-- [DFP填报系统源码/前端/BFF对应关系](dfp-core-source-location.md) — 查DFP接口/表结构/旧版前端与gt迁移时
-- [行为采集behav各工程对应+SDK/旧nginx/五渠道链路细节(core/旧源/代理/旧前端/BFF/新前端)](behav-collect-source-location.md) — 查behav旧源/旧前端/SDK上报链路时
+- [用户身份:TCC开发者蒋雄杰(新DFP/决策分析含AI/数据治理/BI/爬虫/中台化;2026-12求职全栈·AI Agent·大数据)](user-role.md) — 归属纠正与能力边界;结论在前;本地命令用PowerShell语法
+- [DFP填报系统源码/前端/BFF对应关系](dfp-core-source-location.md) — 查DFP接口/表结构/旧版前端与gt迁移时;旧版核心非他主责
+- [数据治理仓库对应:dataz_nexus(唯一作者)/governance·dataHub(无git)/DQS/用户画像及归属](data-governance-nexus.md) — 介绍数据治理项目或判断归属时
+- [项目全景与归属判断(2026-12快照):他主责 vs 同事主责 vs 第三方](project-portfolio-map.md) — 写简历/项目介绍前核对,避免误归属
+- [简历/对外材料写实际实现,不包装不夸大,事实数字必须准](feedback-resume-claims-honest.md) — 生成简历、项目介绍、面试稿时
+- [行为采集behav各工程对应+SDK/旧nginx/五渠道链路+现栈Vertica事件表(RocketMQ,已弃MongoDB)与无销毁机制](behav-collect-source-location.md) — 查behav旧源/前端/上报链路或行为数据存储时
 - [用户本地Maven仓库在D:\idea\maven-repository](maven-local-repo-location.md) — 查找本地依赖jar时用此路径
 - [本地调试优先用本地配置/本地服务，不动共享服务器Nacos](feedback-local-over-shared-config.md) — 排查环境/路由配置问题时
 - [本机 Node/Maven/JDK 工具链路径](local-node-toolchain.md) — 构建前确认 Node/JDK；中台/BFF 用 JDK17，全量编译失败时单类 javac 验证
@@ -28,19 +31,21 @@
 - [工具URL须与任务目标一致,禁临时代理替换,每次核对来源](feedback-tool-url-target-match.md) — curl/WebFetch等外发调用前
 - [分组图表标签须含全部分组维度;指标默认多选对比](feedback-chart-clarity-multiselect.md) — 设计/审查统计图表时
 - [方案讨论:批次+影响范围/为什么/模块,小项打包;交互从简;配置给真实例子](feedback-design-discussion-style.md) — 分批方案讨论/管理端交互/配置设计时
+- [方案讨论从产品用户角度评估+先给效果预览(ASCII)+枚举列全不漏项](feedback-product-perspective-preview.md) — 设计/交互/状态类方案讨论时
 - [中台上线配置交付:从已适配项目挖实样做案例模板,用户自填正式环境](feedback-sample-from-adapted-projects.md) — 给网关/Nacos/菜单权限配置时
 - [智慧大脑中台化各工程对应(brain-core-service/BFF/gt-dev/端口/菜单权限案例)](brain-migration-project-mapping.md) — 查武汉datav迁移工程接线/配置案例时
 - [用不到的遗留配置整块剔除,不留"无需配置"说明行(说明本身误导)](feedback-remove-dead-config.md) — 迁移清理无代码消费的配置key时
 - [定义契约/格式交付文档不写代码;后端代码由同事按文档开发](feedback-contract-docs-not-code.md) — 写接口契约/规范/派工时;用户只定格式
 - [用户常以"我理解…是不是"确认认知;先判定对/不对/对一半再展开](feedback-confirm-understanding.md) — 用户问"我理解…""是不是"类确认问题时
 - [TCC Nacos 拓扑:lsp-* 在 lsp-nacos:80 与 NodePort 10.10.6.220:30848(gRPC 31848);biz 侧 tc-public-nacos;v1 API 无鉴权可读配置;新 tsg 环境 10.10.6.221:30850](tcc-nacos-instances.md) — 本地 core 服务连 Nacos/读共享配置/查 tsg 环境服务与配置时
-- [浙图中台新环境 tsg-uti-app 调用拓扑:tsg-core/tsg-bff 命名空间隔离、feign.instances 网关桥接、biz-gateway 路由与 503 判因](tsg-uti-app-env.md) — 排查 BFF 调 core 503/网关路由/跨命名空间问题时
-- [决策分析系统(tcc-analytics)部署事实:交付包/镜像tag/端口/Nacos data-id/挂载/旧包核对](tcc-analytics-k8s-deploy.md) — 部署升级或排查线上跑旧jar时
-- [tc-1.0.1→tc-1.0.2 连带变化:bootstrap-starter/import校验/Boot2.7禁循环引用/openGauss驱动/springfox用公共包SpringfoxCompatibility配置(@Import,ant_path_matcher置bootstrap无效)/druid需1.2.23](biz-center-bom-gotchas.md) — core 服务迁 BOM/启动失败排查时
+- [浙图中台新环境 tsg-uti-app 调用拓扑:tsg-core/tsg-bff 命名空间隔离、feign.instances 网关桥接、biz-gateway 路由与 503 判因、tcc-tsg 公网入口与 WS nginx/网关要点](tsg-uti-app-env.md) — 排查 BFF 调 core 503/网关路由/跨命名空间/线上WS接入时
+- [决策分析系统(tcc-analytics)部署事实:交付包/镜像tag/端口/Nacos data-id/挂载/旧包核对;datasource明文口令与自有库非大数据](tcc-analytics-k8s-deploy.md) — 部署升级排障,或对外交付含该SQL时
+- [tc-1.0.1→tc-1.0.2 连带变化:bootstrap-starter/import校验/Boot2.7禁循环引用/openGauss驱动/springfox用公共包SpringfoxCompatibility配置(@Import,ant_path_matcher置bootstrap无效)/druid需1.2.23/WebConfigurer严格ObjectMapper致Feign新字段反序列化失败](biz-center-bom-gotchas.md) — core 服务迁 BOM/启动失败/Feign反序列化排障时
 - [旧错误复现先核对当前文件/git diff;用户会边试边改并回退修复](feedback-recheck-current-state.md) — 用户说"我刚可能改到了"或已修问题复现时
 - [环境主机/IP/端口/连接关系结论必须实测取证(ifconfig/ss),不从readme或日志客户端IP推断;docker inspect分清镜像与容器;同库不同来源账号口令可不同](feedback-verify-env-facts.md) — 给环境拓扑结论或改线上地址前
 - [中间件超时三层证伪;抓栈须在请求进行中;同秒对照;缓存接口不能当探针;容器内loopback为基准,大包慢小包快=宿主↔容器网络问题;测速忌docker run --rm](feedback-timeout-diagnosis.md) — 排查Redis/MySQL命令超时时
-- [curl先带token;毫秒级返回是拦截;000且0.000s=连接都没建立(应用没起/URL含零宽字符)](feedback-curl-test-auth.md) — 线上接口复现/耗时测量时
+- [curl先带token;毫秒级返回是拦截;000或报Protocol http not supported=没连上/URL含零宽字符](feedback-curl-test-auth.md) — 线上接口复现/耗时测量时
+- [排查给用户完整可复制材料(完整SQL/数据源/命令),其环境操作由用户自己执行不代跑](feedback-hand-off-raw-materials.md) — 排查取数/环境问题时
 - [时间/范围筛选用单控件+presets,选预设必须回填可见起止日期;antdv4 presets 只收静态数组](feedback-filter-preset-autofill.md) — 做时间筛选控件时
 - [浙图中台迁移/JDK17升级 skill 文档位置与关键结论](biz-migration-skills-docs.md) — 查迁移规范/升级清单时
 - [TCC Nexus 仓库布局+Jenkins nexus-public 镜像行为(代理502/补包/mirrorOf);Docker私库docker-hub.tcsoft.info:58083需全名,docker.io不可达](tcc-nexus-jenkins-repo.md) — 依赖解析失败、补包、mirror、拉镜像排查时
@@ -49,11 +54,12 @@
 - [禅道任务结果反推补录:git/会话反推内容与时间,插件包内zentao_backfill.py补时间并生成执行记录](feedback-reverse-backfill-tasks.md) — 补录已完成禅道任务时
 - [日报/周报已由cron自动化:周一~周四17:40日报,周五17:40周报(周五不出日报)](report-cron-automations.md) — 用户问"今天日报呢/没生成"或要改报表时间格式时
 - [新建Upgrade*升级类前先查已占用版本号,防Write覆盖未提交同名类](feedback-check-upgrade-version-before-create.md) — 新建DFP升级类前;覆盖untracked类git无法恢复
-- [用户说"所有/都会/不只这里"=系统性缺陷要全量批量修](feedback-systemic-bulk-fix.md) — 收到此类表述先grep全量再批量改,勿只修单点
+- [用户说"所有/都会/不只这里"或"看看别处有无类似问题/评估方案"=先全量盘点同模式再分档决策](feedback-systemic-bulk-fix.md) — 单点bug也先grep同类落点;先临时日志/临时表定位再小改
 - [用户说"没明白/很混乱"时给单一可执行路径+逐项对照表,不并列方案](feedback-single-actionable-path.md) — 排障/平台配置类回答时
 - [迁移收尾倾向单套统一:旧码/旧配置直接删,前后端一致,不自动保留OR兼容](feedback-unify-over-compat.md) — 新旧两套权限码/配置并存时
 - [日报/周报要偏总结性:一行一结论,不写类名字段路径commit号](feedback-report-brevity.md) — 生成或改写工作日报/周报时
 - [列表进度/流程详情用操作列弹窗承载,不在状态列塞内联小字](feedback-progress-popup-over-inline.md) — 设计列表进度/流程展示时
+- [列表操作列按钮多时用"更多图标下拉"(简洁模式),多按钮平铺换行不好看](feedback-list-operate-column.md) — 做/改列表操作列时
 - [管理端弹窗表单字段统一纵向排列,不用a-space横排多字段导致左右滑动](feedback-form-vertical-layout.md) — 做/改gt前端管理端弹窗表单时
 - [武汉图书馆中台版(TCC)数据链路:DTCS-Client/Server/loadInterlib(datax-web+Vertica)工程对应与适配坑;执行器无vsql/无驱动→Python任务+内置PG协议直连,Vertica用public schema](wuhan-dtcs-zhongtai-chain.md) — 查中台版采集/ETL链路或client/loadInterlib适配时
 - [中台版ods_*→GLC转换口径(append版):馆代码存字符串+org_id追加/bookrecno=书目记录号/id↔biblios_id/连表用org_id](zhongtai-glc-transform-design.md) — 写中台版GLC转换SQL/对齐std表时
@@ -62,3 +68,11 @@
 - [删除既有源文件只删用户明确点名的;未点名的遗留/死代码先列建议清单确认,不擅自删](feedback-delete-only-named-files.md) — 迁移清理旧码/删文件时
 - [展示格式化由SQL控制、前端表格原值直出,不加小数位/单位配置;图表不格式化](feedback-display-format-sql-not-config.md) — 做统计表格/图表格式或度量配置时
 - [禅道任务卡任务时间必须具体到小时且与工时相符(9:00-12:00+13:30-18:00,7.5h/天,午休不计)](feedback-zentao-task-time-hourly.md) — 生成/修订禅道任务卡或补录任务时间时
+- [Qoder自建skill与memory的私有备份仓:GitHub jiangxiongjie/qoder-config,sync.ps1备份/恢复,含明文口令覆盖坑](qoder-assets-backup.md) — 备份/换机恢复/改完skill或记忆后
+- [清单类交付(README/skill清单/菜单权限)必须逐项列全名称+作用并分组,不能只给概览](feedback-inventory-completeness.md) — 写README/清单/交接文档时
+- [发布/版本治理:不用tag+release分支,用产物(日期+commit)+台账,回退分层并优先向前修](feedback-release-versioning-simple.md) — 讨论分支策略/发版/回退时
+- [需求/代码审计不采信既有"已实现"文档与subagent报告,逐条三端取证并复核高严重度结论](feedback-audit-verify-claims.md) — 做需求对照/缺口盘点/审计类任务时
+- [验证不擅自改共享环境数据或触发副作用;有副作用的断言先给脚本+造数还原步骤并征询](feedback-verify-no-shared-mutation.md) — 设计端到端验证/验收方案时
+- [本地配置新增项就地写中文注释+本地示例值(用户会忘)](feedback-annotate-local-config.md) — 改 bootstrap-local.yml/Nacos 配置时
+- [设计不加拍脑袋上限/不拆两套入口;字段树不显示编码;报错用中文名并一次列全](feedback-no-arbitrary-limits.md) — 做统计/字段配置/校验提示与用户质疑复杂度时
+- [审查/自检功能完整性必须按关联链路与功能矩阵逐格核对,不能拿自己旧规则/提示当需求口径;对"-"/禁用/空态先怀疑是未实现](feedback-completeness-review.md) — 需求完整性审查/功能自检/验收/改汇总计算导出权限状态时

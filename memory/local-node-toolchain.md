@@ -8,6 +8,7 @@ metadata:
 本机开发环境（Windows，2026-11-18 实测更新）：
 
 - Git Bash 默认 `node` **v20.17.0**（可直接跑 Vite 5）。备用 Node 24：`E:\nvm\v24.0.0\node.exe`。
+- 2026-12-09 实测：nvm 可能把默认 node 切到 **v14**（`which node`=/e/nvm/nodejs/node），v14 跑 eslint 报 `Cannot find module 'node:module'`（synckit 依赖）。用 `"/e/nvm/v24.0.0/node.exe" node_modules/eslint/bin/eslint.js --fix <file>` 绕过；`npm run build` 不受影响（vite 用项目自带 node 解析）。
 - Maven 3.6.3：`D:\idea\apache-maven-3.6.3`；本地仓库 `D:\idea\maven-repository`（见 [[maven-local-repo-location]]）。
 - JDK 并存：`D:\java\jdk1.8`（默认 JAVA_HOME，`java -version`/`mvn -v` 默认走 1.8）、`D:\java\jdk-17.0.12`、`D:\java\jdk-21.0.8`、`D:\java\jdk8u502`。
 - **JDK17 工程**（biz-center BOM `tc-1.0.2` 起 `java.version=17`、`maven.compiler.release=17`，如 brain-core-service、analytics-core-service、behav-collect-core-service）不能用默认 JDK8 编译，会报 invalid target release。

@@ -9,4 +9,6 @@ metadata:
 
 **Why:** 2026-11-27 DFP 表格发布权限排障，我先给了"先确认现象→两种可能→三种修复方案"的分支式回答，用户连续追问"我为什么还是不能发布""所以要怎么做""现在很混乱"。并列选项让用户无法落地。
 
-**How to apply:** 排障/平台配置类问题默认按"最小可执行步骤"回答；涉及多个按钮或接口时用表格逐项列出；单独点出最容易漏的动作（如"角色勾选+重新登录"）。权限类问题第一步永远先给"现在在平台做什么（建码/勾角色/重登）"，改代码作为第二步并单独确认；用户要"完整编码"时用表格给编码+描述+可直接执行的 SQL。相关：[[feedback-menu-permission-deliverables]]、[[feedback-minimal-incremental-design]]、[[feedback-unify-over-compat]]。
+**How to apply:** 排障/平台配置类问题默认按"最小可执行步骤"回答；涉及多个按钮或接口时用表格逐项列出；单独点出最容易漏的动作（如"角色勾选+重新登录"）。
+
+**命令类先给最小验证集（2026-12-08）：** 网络/连通性排查先给 ping + telnet（或 `/dev/tcp`）+ 一条 curl，两三行就够；长探测脚本放到"如果仍不通"里或省略。用户明确说过"ping ip 或者 telnet 端口不就行了么，需要这么复杂么"。同理，先用最小命令分层（DNS→TCP→HTTP→业务响应）再展开，不要一次性丢一大段。权限类问题第一步永远先给"现在在平台做什么（建码/勾角色/重登）"，改代码作为第二步并单独确认；用户要"完整编码"时用表格给编码+描述+可直接执行的 SQL。相关：[[feedback-menu-permission-deliverables]]、[[feedback-minimal-incremental-design]]、[[feedback-unify-over-compat]]。
