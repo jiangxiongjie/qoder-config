@@ -2,12 +2,12 @@
 
 Qoder 个人资产备份：自建 skill + 个人记忆（memory）。换电脑或换工具时，clone + 一条命令恢复。
 
-- **skills/**: 22 个 Qoder 专属/自建 skill，Qoder 按 `SKILL.md` 的 description 自动匹配触发
-- **shared-skills/**: 跨工具共享 skill（同步至 `~/.agents/skills/`，并自动链接至 Qoder / Codex / Claude Code / Antigravity）
-- **memory/**: Qoder 个人记忆，`MEMORY.md` 是索引，每个会话自动加载
-- **sync.ps1**: 本机与仓库之间的双向同步脚本（支持多工具 Junction 自动重建与 `-SkipMemory` 开关）
+- **skills/**: 22 个 Qoder 专属/工作机自建 skill，Qoder 按 `SKILL.md` 的 description 自动匹配触发
+- **memory/**: Qoder 个人与项目记忆，`MEMORY.md` 是索引，每个会话自动加载
+- **sync.ps1**: 本机与仓库之间的双向同步脚本（支持 `-SkipMemory`，并自动跳过所有指向 `~/.agents/skills/` 的软链接）
 
 > 仓库必须保持 **Private**：内容包含公司内网地址、项目结构与排障记录。
+> **三仓解耦说明**：跨工具纯个人通用 Skill（如 `obsidian-knowledge-distiller`）已独立迁移至 [personal-agent-skills](https://github.com/jiangxiongjie/personal-agent-skills)，纯个人知识库位于 [obsidian-knowledge](https://github.com/jiangxiongjie/obsidian-knowledge)。换私人电脑或换公司时只需拉取前两个纯个人仓库，无需拉取本仓。
 
 ---
 
@@ -60,13 +60,7 @@ Qoder 个人资产备份：自建 skill + 个人记忆（memory）。换电脑�
 | `write-a-skill` | 编写新 skill：目录结构、渐进式披露、资源打包与校验。 |
 | `migrate-to-shoehorn` | 把测试文件里的 `as` 类型断言迁移到 `@total-typescript/shoehorn`（小众工具，按需保留）。 |
 
-### 跨工具共享 Skill（`shared-skills/`）
-
-> 恢复到 `%USERPROFILE%\.agents\skills\`，同时由 `sync.ps1 restore` 自动为 Qoder / Codex / Claude Code 建立 Junction 软链接（Antigravity 直接从 `~/.agents/skills/` 自动发现）。
-
-| Skill | 作用 |
-|---|---|
-| `obsidian-knowledge-distiller` | 跨工具、跨电脑自动扫描本地 AI 对话日志（Codex / Qoder / Claude Code / Antigravity / 自定义目录），按去项目化架构模式、创业 Idea、个人 OS 三维度提纯为带反思与举一反三的 Obsidian 常青卡片，支持定期生成 MOC 主题综合手册、自动建立双链与每日沉淀日报；零硬编码路径，每机独立维护配置与增量游标。 |
+> **跨工具纯个人 Skill 迁移说明**：`obsidian-knowledge-distiller` 已独立迁入私有仓库 `personal-agent-skills`（与公司内网记忆物理分家），通过软链接挂载至 `~/.qoder/skills/`。
 
 ---
 
@@ -88,28 +82,28 @@ Qoder 个人资产备份：自建 skill + 个人记忆（memory）。换电脑�
 ```powershell
 git clone https://github.com/jiangxiongjie/qoder-config.git
 cd qoder-config
-.\sync.ps1 restore      # 恢复 skills / memory / shared-skills，并为 Qoder/Codex/Claude 自动建 Junction
+.\sync.ps1 restore      # 恢复当前工作机 Qoder skills 与 memory
 ```
 
 然后：
 
-1. 重启 Qoder（及其他 AI 客户端），让 skill 与 memory 生效。
-2. 首次使用 `obsidian-knowledge-distiller` 时，自动探测新电脑的 Obsidian Vault 与各 AI 工具日志目录，并在本机生成独立配置 `~/.config/obsidian-knowledge-distiller/config.json`。
+1. 重启 Qoder，让 skill 与 memory 生效。
+2. 纯个人跨工具 Skill（如 `obsidian-knowledge-distiller`）请另行拉取 `personal-agent-skills` 并运行其 `.\sync.ps1 restore`。
 3. 插件市场技能（product-design、lark、ui-ux、小红书等）在 Qoder 内重装，不在本仓库。
 4. gstack 那套技能（autoplan/careful/ship…）在 `~/.agents/skills`，用 `/gstack-upgrade` 重建。
-5. `hallmark` 是指向 `~/.agents/skills/hallmark` 的符号链接，不随本仓库同步。
+5. `hallmark`、`obsidian-knowledge-distiller` 等指向 `~/.agents/skills/` 的软链接会被 `sync.ps1` 自动跳过，不随本仓库同步。
 
 ## 日常更新
 
 ```powershell
-.\sync.ps1 backup                 # 同步 skills / memory / shared-skills
-.\sync.ps1 backup -SkipMemory     # 仅同步技能，跳过 memory（防覆盖仓库已脱敏的 memory）
+.\sync.ps1 backup                 # 同步 skills 与 memory
+.\sync.ps1 backup -SkipMemory     # 仅同步 skills，跳过 memory（防覆盖仓库已脱敏的 memory）
 git add -A
 git commit -m "sync skills/memory"
 git push
 ```
 
-`backup` 自动同步 `skills/`、`memory/` 与 `shared-skills/`，并自动跳过 `hallmark` 及所有 `shared-skills/` 软链接，避免重复拷贝。
+`backup` 自动跳过所有指向 `~/.agents/skills/` 的软链接目录（含 `hallmark` 与 `obsidian-knowledge-distiller`），避免重复拷贝。
 
 ## 刻意不入库
 
