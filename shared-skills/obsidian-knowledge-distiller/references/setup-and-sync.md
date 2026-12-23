@@ -86,6 +86,9 @@
 | **Claude Code** | `~/.claude/projects` | `**/*.jsonl` (`user` / `assistant`) |
 | **Antigravity (Orca)** | Win: `%APPDATA%\orca\agy-sessions`<br>macOS: `~/Library/Application Support/orca/agy-sessions`<br>Linux: `~/.config/orca/agy-sessions` | `**/brain/*/.system_generated/logs/transcript.jsonl` |
 | **Antigravity (Standalone)** | `~/.gemini/antigravity/brain` | `**/.system_generated/logs/transcript.jsonl` |
+| **Qoder 记忆** | `~/.qoder/memory` (`type: memory`) | `**/*.md`（自动跳过 `MEMORY.md` 与内网/路径映射类记忆） |
+| **Claude Code 记忆** | `~/.claude/projects` (`type: claude_memory`) | `**/memory/*.md`（同上安全过滤） |
+| **Codex 记忆** | `~/.codex/memories` (`type: memory`) | `**/*.md`（若存在则自动启用） |
 | **其他 / 手动导出** | 在 `config.json` 的 `sources` 中添加 `"type": "generic"` | `*.md`, `*.txt`, `*.json`, `*.jsonl` |
 
 ---

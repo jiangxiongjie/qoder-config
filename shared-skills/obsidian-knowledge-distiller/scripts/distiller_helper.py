@@ -62,6 +62,7 @@ SECRET_PATTERNS: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----"), "<REDACTED_PRIVATE_KEY>"),
     (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,})\b"), "<REDACTED_API_KEY>"),
     (re.compile(r"\b(sk-ant-[A-Za-z0-9_-]{20,})\b"), "<REDACTED_API_KEY>"),
+    (re.compile(r"\b(ak_[A-Za-z0-9_-]{16,})\b"), "<REDACTED_API_KEY>"),
     (re.compile(r"\b(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"), "<REDACTED_GITHUB_TOKEN>"),
     (re.compile(r"\b(AKIA[0-9A-Z]{16})\b"), "<REDACTED_AWS_KEY>"),
     (re.compile(r"\b(xox[baprs]-[A-Za-z0-9-]{10,})\b"), "<REDACTED_SLACK_TOKEN>"),
@@ -73,6 +74,18 @@ SECRET_PATTERNS: List[Tuple[re.Pattern, str]] = [
 ]
 
 CODE_FENCE_RE = re.compile(r"```([A-Za-z0-9_+-]*)\n([\s\S]*?)```", re.MULTILINE)
+
+# Memory files that are pure index files, local paths, or internal infra/env maps (skip by default).
+MEMORY_SKIP_FILENAMES = {
+    "memory.md",
+    "readme.md",
+    "index.md",
+}
+MEMORY_INFRA_NAME_RE = re.compile(
+    r"(?:source-location|project-mapping|project-portfolio-map|local-.*toolchain|maven-local|"
+    r"k8s|nacos|nexus|jenkins|uti-app-env|zentao-plugin|assets-backup|cron-automations)",
+    re.IGNORECASE,
+)
 SYSTEM_XML_NOISE_RE = re.compile(
     r"<(?:system-reminder|environment_context|local-command-caveat|command-name|command-message|command-args|ADDITIONAL_METADATA|USER_SETTINGS_CHANGE|SYSTEM_MESSAGE)>[\s\S]*?</(?:system-reminder|environment_context|local-command-caveat|command-name|command-message|command-args|ADDITIONAL_METADATA|USER_SETTINGS_CHANGE|SYSTEM_MESSAGE)>",
     re.IGNORECASE,
@@ -197,6 +210,10 @@ def discover_log_sources() -> List[Dict[str, Any]]:
         ("claude", "claude", home / ".claude" / "projects"),
         ("antigravity_orca", "antigravity", orca_agy),
         ("antigravity_local", "antigravity", home / ".gemini" / "antigravity" / "brain"),
+        # Curated tool memory directories (incremental mtime/size tracking + infra/index noise filter)
+        ("qoder_memory", "memory", home / ".qoder" / "memory"),
+        ("claude_memory", "claude_memory", home / ".claude" / "projects"),
+        ("codex_memory", "memory", home / ".codex" / "memories"),
     ]
 
     found: List[Dict[str, Any]] = []
@@ -293,6 +310,21 @@ def iter_source_files(source: Dict[str, Any]) -> Iterable[Path]:
     if stype == "antigravity":
         # Match compact transcript.jsonl only; explicitly skip transcript_full.jsonl.
         return (p for p in root.rglob("transcript.jsonl") if p.name == "transcript.jsonl")
+    if stype == "memory":
+        return (
+            p for p in root.rglob("*.md")
+            if p.is_file()
+            and p.name.lower() not in MEMORY_SKIP_FILENAMES
+            and not MEMORY_INFRA_NAME_RE.search(p.name)
+        )
+    if stype == "claude_memory":
+        return (
+            p for p in root.rglob("*.md")
+            if p.is_file()
+            and p.parent.name.lower() == "memory"
+            and p.name.lower() not in MEMORY_SKIP_FILENAMES
+            and not MEMORY_INFRA_NAME_RE.search(p.name)
+        )
     # Generic: collect jsonl, json, md, txt
     exts = {".jsonl", ".json", ".md", ".txt"}
     return (p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in exts)
@@ -446,6 +478,14 @@ def parse_antigravity_lines(lines: List[str]) -> Tuple[List[Dict[str, str]], Dic
     return turns, meta
 
 
+def parse_memory_file(path: Path, lines: List[str]) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
+    raw = "".join(lines).strip()
+    if not raw:
+        return [], {}
+    meta: Dict[str, Any] = {"memory_file": path.name}
+    return [{"role": "memory", "text": f"[Memory File: {path.name}]\n{raw}", "ts": ""}], meta
+
+
 def parse_generic_file(path: Path, lines: List[str], start_line: int) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
     meta: Dict[str, Any] = {}
     suffix = path.suffix.lower()
@@ -523,10 +563,14 @@ def cmd_init(args: argparse.Namespace) -> int:
             cfg["obsidian_vault"] = detected_vaults[0]["path"]
         changed = True
     else:
-        # Merge any newly discovered sources not yet in config
-        existing_paths = {str(Path(s["path"]).expanduser()) for s in cfg.get("sources", [])}
+        # Merge any newly discovered sources not yet in config (keyed by name + type + path)
+        existing_keys = {
+            (s.get("name"), s.get("type"), str(Path(s["path"]).expanduser()))
+            for s in cfg.get("sources", [])
+        }
         for src in discover_log_sources():
-            if str(Path(src["path"]).expanduser()) not in existing_paths:
+            skey = (src["name"], src["type"], str(Path(src["path"]).expanduser()))
+            if skey not in existing_keys:
                 cfg.setdefault("sources", []).append(src)
                 changed = True
 
@@ -685,9 +729,11 @@ def cmd_collect(args: argparse.Namespace) -> int:
         except OSError:
             continue
 
+        stype = src.get("type", "generic").lower()
         prev = prev_files.get(key)
         start_line = 0
-        if args.since_hours is None and prev:
+        # Memory markdown files are edited in-place, so always re-read full file on change.
+        if stype not in ("memory", "claude_memory") and args.since_hours is None and prev:
             prev_lines = int(prev.get("lines_processed", 0))
             if 0 < prev_lines <= len(all_lines) and st.st_size >= int(prev.get("size", 0)):
                 start_line = prev_lines
@@ -703,13 +749,14 @@ def cmd_collect(args: argparse.Namespace) -> int:
         if not new_lines:
             continue
 
-        stype = src.get("type", "generic").lower()
         if stype == "codex":
             raw_turns, meta = parse_codex_lines(new_lines)
         elif stype in ("qoder", "claude"):
             raw_turns, meta = parse_claude_qoder_lines(new_lines)
         elif stype == "antigravity":
             raw_turns, meta = parse_antigravity_lines(new_lines)
+        elif stype in ("memory", "claude_memory"):
+            raw_turns, meta = parse_memory_file(fpath, all_lines)
         else:
             raw_turns, meta = parse_generic_file(fpath, new_lines, start_line)
 
@@ -746,9 +793,9 @@ def cmd_collect(args: argparse.Namespace) -> int:
         if not cleaned_turns:
             continue
 
-        # Require at least one user (or generic note) turn with meaningful length
+        # Require at least one user, generic note, or memory entry with meaningful length
         meaningful = any(
-            t["role"] in ("user", "note") and len(t["text"]) >= 12
+            t["role"] in ("user", "note", "memory") and len(t["text"]) >= 12
             for t in cleaned_turns
         )
         if not meaningful:
@@ -824,7 +871,11 @@ def cmd_collect(args: argparse.Namespace) -> int:
                 lines_out.append(f"- **file**: `{Path(sess['file']).name}` (from line {sess['incremental_from_line']})")
                 lines_out.append("")
                 for t in sess["turns"]:
-                    label = "USER" if t["role"] == "user" else ("ASSISTANT" if t["role"] == "assistant" else "NOTE")
+                    label = {
+                        "user": "USER",
+                        "assistant": "ASSISTANT",
+                        "memory": "MEMORY",
+                    }.get(t["role"], "NOTE")
                     lines_out.append(f"### [{label}]")
                     lines_out.append(t["text"])
                     lines_out.append("")
